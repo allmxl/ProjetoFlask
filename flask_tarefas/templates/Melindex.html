@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Lista de Tarefas</h1>
+
+        <form action="/" method="POST">
+            <input type="text" name="descricao" placeholder="Nova tarefa" required>
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <ul>
+            {% for tarefa in tarefas %}
+                <li>
+                    {{ tarefa.descricao }}
+                    <div class="actions">
+                        <a href="{{ url_for('editar', tarefa_id=tarefa.id) }}" class="edit-link">Editar</a>
+                        <a href="{{ url_for('excluir', tarefa_id=tarefa.id) }}" class="delete-link">Excluir</a>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
